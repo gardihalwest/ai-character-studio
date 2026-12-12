@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>REWI AI - رێوی</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090b12;color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ height:75px;padding:0 6%;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #25283a;
+}
+.logo{font-size:25px;font-weight:bold;color:#e9a45b}
+select{
+ background:#191d2b;color:white;border:1px solid #373b50;
+ padding:10px;border-radius:10px;
+}
+main{max-width:1100px;margin:auto;padding:25px 18px}
+.hero{text-align:center;padding:35px 0 20px}
+.tag{
+ display:inline-block;background:#292039;color:#e9ad70;
+ padding:9px 17px;border-radius:30px;font-size:13px;
+}
+h1{font-size:42px;margin:18px 0 10px}
+h1 span{color:#e9a45b}
+.subtitle{color:#a8adbf;line-height:1.8}
+.character{
+ max-width:760px;margin:30px auto;
+ background:#151827;border:1px solid #303348;
+ border-radius:25px;overflow:hidden;
+}
+.character-image{
+ width:100%;height:460px;object-fit:contain;
+ background:radial-gradient(circle,#38291f,#111522);
+ display:block;
+}
+.character-info{text-align:center;padding:20px}
+.character-info h2{font-size:30px;margin:5px;color:#f1b477}
+.online{color:#66d69a;font-size:13px}
+.dot{
+ display:inline-block;width:8px;height:8px;
+ background:#58d68d;border-radius:50%;margin-left:6px;
+}
+.chat{
+ max-width:760px;margin:25px auto;
+ background:#151827;border:1px solid #303348;
+ border-radius:22px;padding:20px;
+}
+.chat-header{
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #303348;
+ padding-bottom:15px;
+}
+.chat-header h3{margin:0}
+.messages{
+ height:280px;overflow-y:auto;padding:15px 0;
+ display:flex;flex-direction:column;gap:12px;
+}
+.msg{
+ padding:12px 15px;border-radius:15px;
+ max-width:90%;line-height:1.7;font-size:14px;
+ overflow-wrap:anywhere;
+}
+.bot{background:#292e42;align-self:flex-start}
+.user{background:#6748a5;align-self:flex-end}
+.input-area{display:flex;gap:9px}
+input{
+ min-width:0;flex:1;background:#0c0f19;
+ color:white;border:1px solid #393d53;
+ border-radius:13px;padding:15px;font-size:15px;
+ outline:none;
+}
+button{
+ border:0;border-radius:12px;padding:13px 17px;
+ background:#a56b38;color:white;font-size:15px;
+ font-weight:bold;cursor:pointer;
+}
+button:active{opacity:.7}
+.voice{
+ background:#292e42;border:1px solid #454a60;
+ margin-top:12px;width:100%;
+}
+.note{
+ color:#8d93a8;font-size:12px;
+ text-align:center;line-height:1.8;margin-top:15px;
+}
+footer{
+ text-align:center;color:#777e94;
+ padding:30px 10px;font-size:13px;
+}
+@media(max-width:600px){
+ h1{font-size:32px}
+ .character-image{height:360px}
+ main{padding:15px 12px}
+ .chat{padding:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🦊 REWI AI</div>
+ <select id="language" onchange="changeLanguage()">
+  <option value="ku">کوردی</option>
+  <option value="ar">العربية</option>
+  <option value="en">English</option>
+ </select>
+</header>
+
+<main>
+
+<section class="hero">
+ <span class="tag" id="tag">AI CHARACTER PLATFORM</span>
+ <h1 id="headline">بەخێربێیت بۆ <span>رێوی</span></h1>
+ <p class="subtitle" id="intro">
+  لەگەڵ رێوی قسە بکە، هاوڕێی نوێت بناسە و گفتوگۆی خۆشت هەبێت.
+ </p>
+</section>
+
+<section class="character">
+
+ <img
+  src="rewi.webp"
+  class="character-image"
+  alt="Rewi - Kurdish Fox Character"
+ >
+
+ <div class="character-info">
+  <h2>رێوی | REWI</h2>
+  <p class="online" id="online">
+   <span class="dot"></span> ئامادەیە بۆ گفتوگۆ
+  </p>
+ </div>
+
+</section>
+
+<section class="chat">
+
+ <div class="chat-header">
+  <h3 id="chatTitle">💬 گفتوگۆ لەگەڵ رێوی</h3>
+  <span style="color:#66d69a;font-size:12px">● Online</span>
+ </div>
+
+ <div class="messages" id="messages">
+  <div class="msg bot" id="welcome">
+   سڵاو! من رێویم 🦊
+   بەخێربێیت، دەتەوێت لەبارەی چی قسە بکەین؟
+  </div>
+ </div>
+
+ <div class="input-area">
+  <input
+   id="messageInput"
+   type="text"
+   placeholder="نامەکەت بۆ رێوی بنووسە..."
+   onkeydown="if(event.key==='Enter')sendMessage()"
+  >
+  <button onclick="sendMessage()" id="send">ناردن ➤</button>
+ </div>
+
+ <button class="voice" onclick="voiceMessage()" id="voice">
+  🎙️ گفتوگۆی دەنگی
+ </button>
+
+ <p class="note" id="note">
+  تێبینی: ئەم وەشانە ڕووکار و گفتوگۆی نموونەییە.
+  بۆ وەڵامی زیرەکی AI پێویستمان بە پەیوەستکردنی API هەیە.
+ </p>
+
+</section>
+
+</main>
+
+<footer>
+ © 2026 REWI AI — All Rights Reserved 🦊
+</footer>
+
+<script>
+
+const words = {
+ku:{
+ tag:"پلاتفۆرمی کارەکتەری AI",
+ headline:'بەخێربێیت بۆ <span>رێوی</span>',
+ intro:"لەگەڵ رێوی قسە بکە، هاوڕێی نوێت بناسە و گفتوگۆی خۆشت هەبێت.",
+ online:"● ئامادەیە بۆ گفتوگۆ",
+ chat:"💬 گفتوگۆ لەگەڵ رێوی",
+ welcome:"سڵاو! من رێویم 🦊 بەخێربێیت، دەتەوێت لەبارەی چی قسە بکەین؟",
+ placeholder:"نامەکەت بۆ رێوی بنووسە...",
+ send:"ناردن ➤",
+ voice:"🎙️ گفتوگۆی دەنگی",
+ note:"تێبینی: ئەم وەشانە ڕووکار و گفتوگۆی نموونەییە. بۆ وەڵامی زیرەکی AI پێویستمان بە پەیوەستکردنی API هەیە.",
+ reply:"سوپاس بۆ نامەکەت! 🦊 من رێویم. ئەمە تەنها وەڵامی نموونەییە، بەڵام بە زوویی زیرەکی AI زیاد دەکەین."
+},
+ar:{
+ tag:"منصة الشخصيات الذكية",
+ headline:'أهلاً بك في <span>ريوي</span>',
+ intro:"تحدث مع ريوي وتعرف على صديقك الجديد.",
+ online:"● جاهز للمحادثة",
+ chat:"💬 تحدث مع ريوي",
+ welcome:"مرحباً! أنا ريوي 🦊 أهلاً بك!",
+ placeholder:"اكتب رسالتك لريوي...",
+ send:"إرسال ➤",
+ voice:"🎙️ محادثة صوتية",
+ note:"هذه نسخة تجريبية. نحتاج إلى ربط API لإضافة ذكاء اصطناعي حقيقي.",
+ reply:"شكراً على رسالتك! أنا ريوي 🦊 هذه إجابة تجريبية."
+},
+en:{
+ tag:"AI CHARACTER PLATFORM",
+ headline:'Welcome to <span>REWI</span>',
+ intro:"Talk with Rewi, meet your new friend and enjoy a conversation.",
+ online:"● Ready to chat",
+ chat:"💬 Chat with Rewi",
+ welcome:"Hello! I'm Rewi 🦊 Welcome! What would you like to talk about?",
+ placeholder:"Write your message to Rewi...",
+ send:"Send ➤",
+ voice:"🎙️ Voice Chat",
+ note:"This is a demo version. An API connection is needed for real AI responses.",
+ reply:"Thanks for your message! 🦊 I'm Rewi. This is a demo reply."
+}
+};
+
+let currentLanguage="ku";
+
+function changeLanguage(){
+ currentLanguage=document.getElementById("language").value;
+ const t=words[currentLanguage];
+
+ document.documentElement.lang=currentLanguage;
+ document.documentElement.dir=currentLanguage==="en"?"ltr":"rtl";
+
+ document.getElementById("tag").innerText=t.tag;
+ document.getElementById("headline").innerHTML=t.headline;
+ document.getElementById("intro").innerText=t.intro;
+ document.getElementById("online").innerText=t.online;
+ document.getElementById("chatTitle").innerText=t.chat;
+ document.getElementById("welcome").innerText=t.welcome;
+ document.getElementById("messageInput").placeholder=t.placeholder;
+ document.getElementById("send").innerText=t.send;
+ document.getElementById("voice").innerText=t.voice;
+ document.getElementById("note").innerText=t.note;
+}
+
+function addMessage(text,type){
+ const messages=document.getElementById("messages");
+ const div=document.createElement("div");
+ div.className="msg "+type;
+ div.textContent=text;
+ messages.appendChild(div);
+ messages.scrollTop=messages.scrollHeight;
+}
+
+function sendMessage(){
+ const input=document.getElementById("messageInput");
+ const text=input.value.trim();
+
+ if(!text)return;
+
+ addMessage(text,"user");
+ input.value="";
+
+ setTimeout(()=>{
+  addMessage(words[currentLanguage].reply,"bot");
+ },500);
+}
+
+function voiceMessage(){
+ const messages={
+  ku:"گفتوگۆی دەنگی لە قۆناغی داهاتوودا زیاد دەکرێت.",
+  ar:"ستتم إضافة المحادثة الصوتية في المرحلة القادمة.",
+  en:"Voice chat will be added in the next development stage."
+ };
+ alert(messages[currentLanguage]);
+}
+
+</script>
+
+</body>
+</html>
